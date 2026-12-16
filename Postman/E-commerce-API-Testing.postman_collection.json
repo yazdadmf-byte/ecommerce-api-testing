@@ -1,0 +1,1286 @@
+{
+  "info": {
+    "_postman_id": "5232e302-9cdd-44dc-aa1f-5ec36ec3ca51",
+    "name": "E-commerce API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60862417",
+    "_collection_link": "https://go.postman.co/collection/60862417-5232e302-9cdd-44dc-aa1f-5ec36ec3ca51?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Product Information",
+      "item": [
+        {
+          "name": "Single Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-PROD-001: Verify HTTP Status Code\", function(){",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-002: Verify Response Format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "    ",
+                  "pm.test(\"TC-PROD-003: Verify Response Time\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-004: Verify Product ID\", function () {",
+                  "    pm.expect(pm.response.json().id).to.equal(1);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-005: Verify Product Title\", function () {",
+                  "    pm.expect(response.title).to.equal(\"Essence Mascara Lash Princess\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-006: Verify Product Price\", function () {",
+                  "    pm.expect(response.price).to.equal(9.99);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-007: Verify Product Category\", function () {",
+                  "    pm.expect(response.category).to.equal(\"beauty\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-008: Verify Product Brand\", function () {",
+                  "    pm.expect(response.brand).to.equal(\"Essence\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-009:  Verify Product SKU\", function () {",
+                  "    pm.expect(response.sku).to.equal(\"BEA-ESS-ESS-001\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-010: Verify Price Is Positive\", function () {",
+                  "    pm.expect(response.price).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-011: Verify Stock Is Not Negative\", function () {",
+                  "    pm.expect(response.stock).to.be.at.least(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-012: Verify Title Is Not Empty\", function () {",
+                  "    pm.expect(response.title).to.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-013: Verify Description Is Not Empty\", function () {",
+                  "    pm.expect(response.description).to.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-014: Verify Rating Range\", function () {",
+                  "    pm.expect(response.rating).to.be.at.least(0).and.at.most(5);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-015: Verify Discount Range\", function () {",
+                  "    pm.expect(response.discountPercentage).to.be.at.least(0).and.at.most(100);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-016: Verify Minimum Order Quantity\", function () {",
+                  "    pm.expect(response.minimumOrderQuantity).to.be.at.least(1);",
+                  "    pm.expect(Number.isInteger(response.minimumOrderQuantity)).to.be.true;",
+                  "",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-017: Verify ID Data Type\", function () {",
+                  "    pm.expect(response.id).to.be.a('number');",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-018: Verify Title Data Type\", function () {",
+                  "    pm.expect(response.title).to.be.a('string');",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-019: Verify Price Data Type\", function () {",
+                  "    pm.expect(response.price).to.be.a('number');",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-020: Verify Stock Data Type\", function () {",
+                  "    pm.expect(response.stock).to.be.a('number');",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-021: Verify Tags Data Type\", function () {",
+                  "    pm.expect(response.tags).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-022: Verify Dimensions Data Type\", function () {",
+                  "    pm.expect(response.dimensions).to.be.an('object');",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-023: Verify Dimensions Width Positive\", function () {",
+                  "    pm.expect(response.dimensions.width).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-024: Verify Dimensions Height Positive\", function () {",
+                  "    pm.expect(response.dimensions.height).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-025: Verify Dimensions Depth Positive\", function () {",
+                  "    pm.expect(response.dimensions.depth).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-026: Verify Meta Object Exists\", function () {",
+                  "    pm.expect(response.meta).to.exist;",
+                  "    pm.expect(response.meta).to.be.an('object');",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-027: Verify CreatedAt Format\", function () {",
+                  "    const dateStr = response.meta.createdAt;",
+                  "    const isoRegex = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/;",
+                  "    pm.expect(isoRegex.test(dateStr)).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-028: Verify UpdatedAt Format\", function () {",
+                  "    const dateStr = response.meta.updatedAt;",
+                  "    const isoRegex = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/;",
+                  "    pm.expect(isoRegex.test(dateStr)).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-029: Verify UpdatedAt After CreatedAt\", function () {",
+                  "    const createdAt = new Date(response.meta.createdAt).getTime();",
+                  "    const updatedAt = new Date(response.meta.updatedAt).getTime();",
+                  "",
+                  "    pm.expect(updatedAt).to.be.greaterThan(createdAt);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-030: Verify Reviews Array Type\", function () {",
+                  "    pm.expect(Array.isArray(response.reviews)).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-031: Verify Reviews Is Not Empty\", function () {",
+                  "    pm.expect(response.reviews.length).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-032: Verify Review Rating Range\", function () {",
+                  "    pm.expect(response.reviews.every(review => review.rating >= 1 && review.rating <= 5)).to.be.true;",
+                  "    pm.expect(response.reviews.every(review => Number.isInteger(review.rating))).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-033: Verify Review Comment Not Empty\", function () {",
+                  "    pm.expect(response.reviews.every(review => review.comment.trim() !== '')).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-034: Verify Reviewer Name\", function () {",
+                  "    pm.expect(response.reviews.every(review => review.reviewerName.trim() !== '')).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-035: Verify Review Date\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        !Number.isNaN(Date.parse(review.date))",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-036: Verify Images Array\", function () {",
+                  "    pm.expect(Array.isArray(response.images)).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-037: Verify Images Is Not Empty\", function () {",
+                  "    pm.expect(response.images.length).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-038: Verify Thumbnail\", function () {",
+                  "    pm.expect(response.thumbnail).to.not.be.empty;",
+                  "    pm.expect(response.thumbnail).to.be.an('string');",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PROD-039: Verify Availability Status\", function () {",
+                  "    pm.expect([\"In Stock\", \"Low Stock\", \"Out of Stock\"])",
+                  "    .to.include(response.availabilityStatus);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "All Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-ALL-001: Verify Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-ALL-002: Verify Response Format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-ALL-003: Verify Products Array Exists\", function () {",
+                  "    pm.expect(response.products).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-ALL-004: Verify Products Array Is Not Empty\", function () {",
+                  "    pm.expect(response.products.length).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-ALL-005: Verify Total Count\", function () {",
+                  "    pm.expect(response.total).to.be.a(\"number\");",
+                  "    pm.expect(response.total).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-ALL-006: Verify Skip Value\", function () {",
+                  "    pm.expect(response.skip).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-ALL-007: Verify Limit Value\", function () {",
+                  "    pm.expect(response.limit).to.eql(30);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-ALL-008: Verify Product IDs Are Numbers\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        typeof product.id === \"number\"",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-ALL-009: Verify Product IDs Are Unique\", function () {",
+                  "    const ids = response.products.map(product => product.id);",
+                  "    pm.expect(new Set(ids).size).to.eql(ids.length);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-ALL-010: Verify Required Product Fields\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        product.id !== undefined &&",
+                  "        product.title &&",
+                  "        product.price !== undefined &&",
+                  "        product.category",
+                  "    )).to.be.true;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Product Search & Filtering",
+      "item": [
+        {
+          "name": "Search Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-SEARCH-001: Verify Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SEARCH-002: Verify Response Format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SEARCH-003: Verify Products Array\", function () {",
+                  "    pm.expect(response.products).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SEARCH-004: Verify Search Results Are Not Empty\", function () {",
+                  "    pm.expect(response.products.length).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SEARCH-005: Verify Total Count\", function () {",
+                  "    pm.expect(response.total).to.be.a(\"number\");",
+                  "    pm.expect(response.total).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SEARCH-006: Verify Search Results Match Query\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        product.title.toLowerCase().includes(\"phone\") ||",
+                  "        product.description.toLowerCase().includes(\"phone\") ||",
+                  "        product.category.toLowerCase().includes(\"phone\")",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SEARCH-007: Verify Product IDs Are Unique\", function () {",
+                  "    const ids = response.products.map(product => product.id);",
+                  "    pm.expect(new Set(ids).size).to.eql(ids.length);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SEARCH-008: Verify Product Fields\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        product.id !== undefined &&",
+                  "        product.title &&",
+                  "        product.price !== undefined &&",
+                  "        product.category",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SEARCH-009: Verify Pagination Metadata\", function () {",
+                  "    pm.expect(response.skip).to.be.a(\"number\");",
+                  "    pm.expect(response.limit).to.be.a(\"number\");",
+                  "    pm.expect(response.total).to.be.at.least(response.products.length);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/search?q=phone",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "phone"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Products by Category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-CAT-001: Verify Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-CAT-002: Verify Response Format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-CAT-003: Verify Products Array\", function () {",
+                  "    pm.expect(response.products).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-CAT-004: Verify Products Array Is Not Empty\", function () {",
+                  "    pm.expect(response.products.length).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-CAT-005: Verify All Products Belong to Requested Category\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        product.category === \"smartphones\"",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-CAT-006: Verify Total Count\", function () {",
+                  "    pm.expect(response.total).to.be.a(\"number\");",
+                  "    pm.expect(response.total).to.be.at.least(response.products.length);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-CAT-007: Verify Pagination Metadata\", function () {",
+                  "    pm.expect(response.skip).to.be.a(\"number\");",
+                  "    pm.expect(response.limit).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-CAT-008: Verify Product IDs Are Unique\", function () {",
+                  "    const ids = response.products.map(product => product.id);",
+                  "    pm.expect(new Set(ids).size).to.eql(ids.length);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-CAT-009: Verify Required Product Fields\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        product.id !== undefined &&",
+                  "        product.title &&",
+                  "        product.price !== undefined &&",
+                  "        product.category",
+                  "    )).to.be.true;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/category/smartphones",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "category",
+                "smartphones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Products with Pagination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-PAGE-001: Verify Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PAGE-002: Verify Response Format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PAGE-003: Verify Products Array\", function () {",
+                  "    pm.expect(response.products).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PAGE-004: Verify Returned Products Count\", function () {",
+                  "    pm.expect(response.products.length).to.eql(10);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PAGE-005: Verify Skip Value\", function () {",
+                  "    pm.expect(response.skip).to.eql(10);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PAGE-006: Verify Limit Value\", function () {",
+                  "    pm.expect(response.limit).to.eql(10);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PAGE-007: Verify Total Count\", function () {",
+                  "    pm.expect(response.total).to.be.greaterThan(10);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PAGE-008: Verify Product IDs Are Unique\", function () {",
+                  "    const ids = response.products.map(product => product.id);",
+                  "    pm.expect(new Set(ids).size).to.eql(ids.length);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PAGE-009: Verify Product IDs Are Within Requested Page\", function () {",
+                  "    const ids = response.products.map(product => product.id);",
+                  "    pm.expect(ids.every(id => id > 10)).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PAGE-010: Verify Required Product Fields\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        product.id !== undefined &&",
+                  "        product.title &&",
+                  "        product.price !== undefined",
+                  "    )).to.be.true;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products?limit=10&skip=10",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "skip",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Selected Product Fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-SELECT-001: Verify Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SELECT-002: Verify Response Format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SELECT-003: Verify Products Array\", function () {",
+                  "    pm.expect(response.products).to.be.an(\"array\");",
+                  "    pm.expect(response.products.length).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SELECT-004: Verify Selected Fields Exist\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        product.title !== undefined &&",
+                  "        product.price !== undefined &&",
+                  "        product.category !== undefined",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SELECT-005: Verify Unselected Fields Are Excluded\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        !(\"description\" in product) &&",
+                  "        !(\"brand\" in product)",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SELECT-006: Verify Product IDs Are Unique\", function () {",
+                  "    const ids = response.products.map(product => product.id);",
+                  "    pm.expect(new Set(ids).size).to.eql(ids.length);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SELECT-007: Verify Title Data Type\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        typeof product.title === \"string\"",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SELECT-008: Verify Price Data Type\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        typeof product.price === \"number\"",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-SELECT-009: Verify Category Data Type\", function () {",
+                  "    pm.expect(response.products.every(product =>",
+                  "        typeof product.category === \"string\"",
+                  "    )).to.be.true;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products?select=title,price,category",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "title,price,category"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Reviews & Metadata",
+      "item": [
+        {
+          "name": "Product Reviews (embedded)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-REV-001: Verify Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-002: Verify Reviews Array Exists\", function () {",
+                  "    pm.expect(response.reviews).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-003: Verify Reviews Array Is Not Empty\", function () {",
+                  "    pm.expect(response.reviews.length).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-004: Verify Review Rating Range\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        review.rating >= 1 && review.rating <= 5",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-005: Verify Review Comments\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        typeof review.comment === \"string\" &&",
+                  "        review.comment.trim() !== \"\"",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-006: Verify Reviewer Names\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        typeof review.reviewerName === \"string\" &&",
+                  "        review.reviewerName.trim() !== \"\"",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-007: Verify Reviewer Emails\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        typeof review.reviewerEmail === \"string\" &&",
+                  "        /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(review.reviewerEmail)",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-008: Verify Review Dates\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        !Number.isNaN(Date.parse(review.date))",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-009: Verify Review Rating Data Type\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        typeof review.rating === \"number\"",
+                  "    )).to.be.true;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validate Review Data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-REV-010: Verify Review Count\", function () {",
+                  "    pm.expect(response.reviews.length).to.be.at.least(1);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-011: Verify Review Object Structure\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        Object.keys(review).includes(\"rating\") &&",
+                  "        Object.keys(review).includes(\"comment\") &&",
+                  "        Object.keys(review).includes(\"date\") &&",
+                  "        Object.keys(review).includes(\"reviewerName\") &&",
+                  "        Object.keys(review).includes(\"reviewerEmail\")",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-012: Verify Review Ratings Are Integers\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        Number.isInteger(review.rating)",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-013: Verify Review Comments Are Trimmed\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        review.comment === review.comment.trim()",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-014: Verify Reviewer Emails Are Trimmed\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        review.reviewerEmail === review.reviewerEmail.trim()",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-015: Verify Review Dates Are Valid\", function () {",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        !Number.isNaN(Date.parse(review.date))",
+                  "    )).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-REV-016: Verify Review Dates Are Not Future Dates\", function () {",
+                  "    const now = Date.now();",
+                  "",
+                  "    pm.expect(response.reviews.every(review =>",
+                  "        new Date(review.date).getTime() <= now",
+                  "    )).to.be.true;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validate Product Dates",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-DATE-001: Verify CreatedAt Exists\", function () {",
+                  "    pm.expect(response.meta.createdAt).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-DATE-002: Verify UpdatedAt Exists\", function () {",
+                  "    pm.expect(response.meta.updatedAt).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-DATE-003: Verify CreatedAt Is Valid Date\", function () {",
+                  "    pm.expect(Date.parse(response.meta.createdAt)).to.not.be.NaN;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-DATE-004: Verify UpdatedAt Is Valid Date\", function () {",
+                  "    pm.expect(Date.parse(response.meta.updatedAt)).to.not.be.NaN;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-DATE-005: Verify UpdatedAt Is After CreatedAt\", function () {",
+                  "    const createdAt = new Date(response.meta.createdAt).getTime();",
+                  "    const updatedAt = new Date(response.meta.updatedAt).getTime();",
+                  "",
+                  "    pm.expect(updatedAt).to.be.at.least(createdAt);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-DATE-006: Verify Date Format\", function () {",
+                  "    const isoRegex = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/;",
+                  "",
+                  "    pm.expect(isoRegex.test(response.meta.createdAt)).to.be.true;",
+                  "    pm.expect(isoRegex.test(response.meta.updatedAt)).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-DATE-007: Verify Meta Object Structure\", function () {",
+                  "    pm.expect(response.meta).to.be.an(\"object\");",
+                  "    pm.expect(response.meta).to.have.property(\"createdAt\");",
+                  "    pm.expect(response.meta).to.have.property(\"updatedAt\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Negative Testing",
+      "item": [
+        {
+          "name": "GET - Non-existing Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"TC-NEG-001: Verify Not Found Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(404);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-NEG-002: Verify Response Format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-NEG-003: Verify Error Message Exists\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.message).to.exist;",
+                  "    pm.expect(response.message).to.be.a(\"string\");",
+                  "    pm.expect(response.message).to.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-NEG-004: Verify Product Data Is Not Returned\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.id).to.be.undefined;",
+                  "    pm.expect(response.title).to.be.undefined;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/999999",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Invalid Product ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"TC-NEG-005: Verify Error Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 404]);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-NEG-006: Verify Response Format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-NEG-007: Verify Error Response Exists\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response).to.be.an(\"object\");",
+                  "    pm.expect(Object.keys(response).length).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-NEG-008: Verify Product ID Is Not Returned\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.id).to.be.undefined;",
+                  "});",
+                  "",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/abc",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Invalid Endpoint",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const responseText = pm.response.text();",
+                  "",
+                  "pm.test(\"TC-NEG-009: Verify Not Found Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(404);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-NEG-010: Verify HTML Response Format\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+                  "        .to.include(\"text/html\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-NEG-011: Verify Page Not Found Title\", function () {",
+                  "    pm.expect(responseText).to.include(\"Page not found\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-NEG-012: Verify Error Page Content\", function () {",
+                  "    pm.expect(responseText).to.include(\"This page floated away\");",
+                  "    pm.expect(responseText).to.include(\"Error 404\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-NEG-013: Verify Product Data Is Not Returned\", function () {",
+                  "    pm.expect(responseText).to.not.include('\"id\"');",
+                  "    pm.expect(responseText).to.not.include('\"price\"');",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/invalid-endpoint",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "invalid-endpoint"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 - Product Mutations",
+      "item": [
+        {
+          "name": "Add Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-POST-001: Verify Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(201);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-POST-002: Verify Response Format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-POST-003: Verify Product ID Exists\", function () {",
+                  "    pm.expect(response.id).to.exist;",
+                  "    pm.expect(response.id).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-POST-004: Verify Product Title\", function () {",
+                  "    pm.expect(response.title).to.eql(\"QA Test Product\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-POST-005: Verify Product Description\", function () {",
+                  "    pm.expect(response.description).to.eql(\"Product created for API testing\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-POST-006: Verify Product Price\", function () {",
+                  "    pm.expect(response.price).to.eql(99.99);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-POST-007: Verify Product Category\", function () {",
+                  "    pm.expect(response.category).to.eql(\"beauty\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-POST-008: Verify Product Stock\", function () {",
+                  "    pm.expect(response.stock).to.eql(50);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"QA Test Product\",\r\n  \"description\": \"Product created for API testing\",\r\n  \"price\": 99.99,\r\n  \"category\": \"beauty\",\r\n  \"stock\": 50\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/products/add",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-PUT-001: Verify Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PUT-002: Verify Response Format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PUT-003: Verify Product ID\", function () {",
+                  "    pm.expect(response.id).to.eql(1);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PUT-004: Verify Updated Title\", function () {",
+                  "    pm.expect(response.title).to.eql(\"Updated QA Test Product\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PUT-005: Verify Updated Description\", function () {",
+                  "    pm.expect(response.description).to.eql(\"Product updated using PUT request\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PUT-006: Verify Updated Price\", function () {",
+                  "    pm.expect(response.price).to.eql(149.99);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PUT-007: Verify Updated Category\", function () {",
+                  "    pm.expect(response.category).to.eql(\"beauty\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PUT-008: Verify Updated Stock\", function () {",
+                  "    pm.expect(response.stock).to.eql(75);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"title\": \"Updated QA Test Product\",\r\n    \"description\": \"Product updated using PUT request\",\r\n    \"price\": 149.99,\r\n    \"category\": \"beauty\",\r\n    \"stock\": 75\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product Fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC-PATCH-001: Verify Status Code\", function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PATCH-002: Verify Response Format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PATCH-003: Verify Product ID\", function () {",
+                  "    pm.expect(response.id).to.eql(1);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PATCH-004: Verify Updated Price\", function () {",
+                  "    pm.expect(response.price).to.eql(79.99);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PATCH-005: Verify Updated Stock\", function () {",
+                  "    pm.expect(response.stock).to.eql(120);",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PATCH-006: Verify Title Exists\", function () {",
+                  "    pm.expect(response.title).to.be.a(\"string\");",
+                  "    pm.expect(response.title).to.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"TC-PATCH-007: Verify Category Exists\", function () {",
+                  "    pm.expect(response.category).to.be.a(\"string\");",
+                  "    pm.expect(response.category).to.not.be.empty;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"price\": 79.99,\r\n    \"stock\": 120\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": [
+                "dummyjson",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
